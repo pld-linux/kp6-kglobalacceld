@@ -2,19 +2,19 @@
 # Conditional build:
 %bcond_with	tests		# test suite
 
-%define		kdeplasmaver	6.7.5
+%define		kdeplasmaver	6.8.0
 %define		qt_ver		6.7.0
 %define		kf_ver		6.10.0
 %define		kpname		kglobalacceld
 Summary:	KDE global shortcuts server and library
 Summary(pl.UTF-8):	Biblioteka i serwer globalnych skrótów klawiszowych KDE
 Name:		kp6-kglobalacceld
-Version:	6.7.5
+Version:	6.8.0
 Release:	1
 License:	GPL v2+/LGPL v2.1+
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/plasma/%{kdeplasmaver}/kglobalacceld-%{version}.tar.xz
-# Source0-md5:	b051afb7aaf233583ff327353eec5a0f
+# Source0-md5:	2d482fcd7b5c1891ce8fea106a254a88
 URL:		https://kde.org/
 BuildRequires:	Qt6Core-devel >= %{qt_ver}
 BuildRequires:	Qt6DBus-devel >= %{qt_ver}
@@ -113,11 +113,6 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %{_libdir}/libKGlobalAccelD.so.*.*
 %ghost %{_libdir}/libKGlobalAccelD.so.0
-/etc/xdg/autostart/kglobalacceld.desktop
-%{systemduserunitdir}/plasma-kglobalaccel.service
-%dir %{_libdir}/qt6/plugins/org.kde.kglobalacceld.platforms
-%{_libdir}/qt6/plugins/org.kde.kglobalacceld.platforms/KGlobalAccelDXcb.so
-%attr(755,root,root) %{_prefix}/libexec/kglobalacceld
 %{_datadir}/qlogging-categories6/kglobalacceld.categories
 
 %files devel
